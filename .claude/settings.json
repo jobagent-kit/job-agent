@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/*)",
+      "Bash(python -I scripts/*)",
+      "PowerShell(python scripts/*)",
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(applications/**)",
+      "Edit(build/**)",
+      "Edit(reports/**)",
+      "Edit(IMPROVEMENTS.md)",
+      "Agent",
+      "WebSearch",
+      "WebFetch",
+      "mcp__Claude_Browser"
+    ]
+  }
+}

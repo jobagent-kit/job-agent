@@ -1,0 +1,50 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{uarial}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{parskip}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=9999
+\emergencystretch=3em
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={{{NAME}} - Cover Letter},
+  pdfauthor={{{NAME}}}
+}
+\pagestyle{empty}
+\frenchspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\begin{document}
+
+{\LARGE\bfseries {{NAME}}} \vspace{6pt} \\
+{{HEADLINE}} \par \vspace{2pt}
+\href{mailto:{{EMAIL}}}{{{EMAIL}}} \textbar\
+{{PHONE}} \textbar\
+\href{{{LINKEDIN}}}{{{LINKEDIN_TEXT}}} \textbar\
+\href{{{GITHUB}}}{{{GITHUB_TEXT}}}\vspace{2pt}\\
+{{LOCATION}}
+\vspace{2pt}
+{\color{black}\hrule height 0.4pt}
+\vspace{10pt}
+
+{{DATE}}
+
+{{RECIPIENT}}
+
+\textbf{{{SUBJECT}}}
+
+{{GREETING}}
+
+{{BODY}}
+
+{{CLOSING}}\\[4pt]
+{{NAME}}
+
+\end{document}

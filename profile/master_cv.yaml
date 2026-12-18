@@ -1,0 +1,62 @@
+# YOUR GENERAL-PURPOSE CV (example; replace with your own).
+# Same format as cv_data.yaml, but only the content you'd send to a typical job.
+# Every line must also exist in cv_data.yaml. Build it with:
+#   python scripts/build_cv.py --data profile/master_cv.yaml --out-dir profile --name master_cv
+
+name: Alex Example
+headline: Software Engineer | Java | TypeScript | AWS
+contact:
+  email: alex.example@example.com
+  phone: +1 555 0100
+  linkedin: https://www.linkedin.com/in/your-profile
+  github: https://github.com/your-username
+location: Springfield, USA
+authorization: Full work authorization, no sponsorship required
+summary: >-
+  Software engineer with 6 years building web platforms and APIs in Java, Spring Boot, TypeScript and React on AWS.
+  Recent work covers order processing at scale, query performance on large tables and a customer self-service portal.
+skills:
+  - category: Backend
+    items:
+      - Java, Spring Boot
+      - PostgreSQL, Redis
+      - REST APIs, OpenAPI
+  - category: Frontend
+    items:
+      - TypeScript, React
+  - category: Cloud & DevOps
+    items:
+      - AWS (Lambda, S3, RDS, SQS)
+      - Docker, GitHub Actions
+experience:
+  - title: Senior Software Engineer
+    dates: Mar 2022 - Present
+    company: Northwind Logistics
+    location: Springfield, USA (Hybrid)
+    companyDescription: Freight and delivery company serving retail customers across the country
+    bullets:
+      - "Rebuilt the order intake service in Java and Spring Boot with SQS queues, so peaks of 300 orders per second no longer drop orders."
+      - "Cut the delivery report query from 40s to under 2s by adding the right PostgreSQL indexes and splitting one large query into three small ones."
+      - "Built the customer self-service portal in React and TypeScript, so customers track and change deliveries without calling support. Support calls fell by about 25%."
+      - "Moved deployments from a manual script to GitHub Actions with Docker images, so releases take minutes and can be rolled back."
+  - title: Software Engineer
+    dates: Jun 2019 - Feb 2022
+    company: Brightpath Health
+    location: Springfield, USA
+    companyDescription: Software company building scheduling tools for clinics
+    bullets:
+      - "Built the appointment booking API in Spring Boot used by 120 clinics."
+      - "Added Redis caching to the availability search, cutting average response time from 900ms to 150ms."
+education:
+  - degree: B.Sc. Computer Science
+    dates: Sep 2015 - May 2019
+    school: Springfield State University
+    location: USA
+projects:
+  - name: Route Planner
+    techStack: "**Python**, **PostgreSQL**"
+    link: https://github.com/your-username/route-planner
+    linkText: github.com/your-username/route-planner
+    bullets:
+      - Plans delivery routes from a list of addresses and shows them on a map
+languages: []

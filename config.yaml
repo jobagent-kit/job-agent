@@ -1,0 +1,65 @@
+# Decision thresholds (scores are 0-10 from the reviewer's rubric). See README "How decisions are made".
+thresholds:
+  high: 7.5
+  low: 6.0
+max_tailor_attempts: 2
+tailoring:
+  min_potential: 7.0
+  min_gain: 0.5
+second_review:
+  overall_band: 0.5
+  potential_band: 0.3
+
+# How many jobs get the full (expensive) review per /process-jobs run.
+max_jobs_per_run: 5
+max_browser_fallbacks_per_run: 10
+
+# Where new jobs come from:
+#   openclaw = the openclaw job-search scanner (README Part 2): job boards + company job feeds, settings in its own config.toml
+#   jobspy   = the simple search without openclaw: Indeed/LinkedIn with the "search" settings below (README 2.5)
+job_search: openclaw
+openclaw_workspace: ~/.openclaw/workspace
+
+# The job list the pipeline reads when job_search is jobspy. A relative path is relative to this folder.
+# With openclaw it is always <openclaw_workspace>/seen_jobs.csv.
+source_csv: inbox/jobs.csv
+
+# Output file names (no extension). Use your own name, e.g. Jane-Doe-Resume.
+# Job sites whose terms or robots.txt forbid automated downloads, e.g. [examplejobs.com]. Their jobs are marked
+# needs_browser instead of downloaded; open them yourself or use /apply-jd with the pasted ad text.
+browser_only_hosts: []
+
+cv_name: Firstname-Lastname-Resume
+cover_letter_name: Firstname-Lastname-Cover-Letter
+master_cv: profile/master_cv.yaml
+
+gate:
+  # Places you can commute to for on-site or hybrid work (lowercase words found in a job's location).
+  # Example: [berlin, potsdam, germany] or [toronto, mississauga, ontario]. Leave empty to turn the on-site check off.
+  commute_places: []
+  # Job boards whose jobs are always local to you (lowercase "source" values in inbox/jobs.csv).
+  local_boards: []
+  # A local language you do NOT speak well, e.g. German, French, Dutch. Leave empty to ignore.
+  local_language: ""
+  # What to do when an ad requires that language: review (still review it) or skip.
+  local_language_required: review
+  # Your citizenships as written in ads, e.g. [canadian, british]. An ad that requires one of them is not skipped.
+  citizenships: []
+  min_quick_fit: 5
+  max_per_run: 25
+  max_age_days: 180
+
+# The simple worldwide search, used when job_search is jobspy (README 2.5).
+# scripts/scan_jobs.py runs every search below and appends new jobs to source_csv.
+search:
+  sites: [indeed, linkedin]
+  country_indeed: usa        # Indeed country, e.g. germany, uk, canada, australia, usa
+  hours_old: 72              # only jobs posted in the last N hours
+  results_per_search: 20
+  exclude_title_words: [intern, director, head of, sales]
+  searches:
+    - term: "software engineer"
+      location: "New York, NY"
+    # - term: "backend developer"
+    #   location: "Germany"
+    #   remote: true

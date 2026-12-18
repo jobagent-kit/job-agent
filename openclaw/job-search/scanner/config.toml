@@ -1,0 +1,113 @@
+# Job scanner settings. Regex fields are Python regular expressions, matched against lowercase text
+# with accents removed (ä -> a, é -> e, ø -> o, ß -> ss). Write your words the same way.
+
+[paths]
+# Leave empty when this skill is installed at ~/.openclaw/workspace/skills/job-search (install_skill.ps1 puts it there).
+# The scanner then writes seen_jobs.csv, jd/, reports/ and logs/ to ~/.openclaw/workspace.
+workspace = ""
+
+# ─────────────────────────────────────────────────────────────────────────────
+# YOUR LOCATION. You must fill this in; the scanner will not run while country is empty.
+# Write every word in lowercase, accents removed (e.g. "munchen", "montreal", "zurich").
+# ─────────────────────────────────────────────────────────────────────────────
+[location]
+# Your country, as job ads write it in English.            e.g. "Germany" / "Canada" / "Australia"
+country = ""
+# Other ways ads write your country (local name, 2-letter code, states/provinces are NOT needed).
+#   e.g. ["deutschland", "de"]  /  ["ca"]  /  ["au"]
+country_words = []
+# Towns and areas you can reach for on-site or hybrid work. On-site/hybrid jobs elsewhere in your
+# country are filtered out. Leave empty to accept on-site jobs anywhere in your country.
+#   e.g. ["berlin", "potsdam"]  /  ["toronto", "mississauga", "markham", "gta"]  /  ["sydney", "parramatta"]
+commute_cities = []
+# Regions from which a REMOTE job is fine for you (your country is always included; "anywhere",
+# "worldwide" and "global" are added automatically). Remote jobs limited to any other country or region are filtered out.
+#   e.g. ["europe", "eu", "european union", "eea", "emea", "dach"]  /  ["north america", "americas"]  /  ["apac", "oceania"]
+remote_ok = []
+# Regions where remote might work (e.g. you have the right to work there): kept, with a warning flag.
+#   e.g. EU citizen living in Germany: ["netherlands", "austria", "france", "spain"]  /  Canadian: []
+remote_maybe = []
+# Languages you do NOT speak well enough for work. Ads that require one get a "<Language> required" flag and a lower score.
+#   e.g. ["german"]  /  ["french"]  /  []
+languages_needed = []
+# Optional: how ads in your local language say "language X required" or "remote", for better flags.
+#   e.g. language_patterns = [{ pattern = 'sehr gute deutschkenntnisse|fliessend(e|es)? deutsch', flag = "German required" }]
+#   e.g. remote_words = ["homeoffice", "mobiles arbeiten"]  /  ["teletravail", "a distance"]
+language_patterns = []
+remote_words = []
+# Indeed's site for your country (see README). e.g. "germany" / "canada" / "australia". Empty = your country name.
+indeed_country = ""
+# Web domain endings of companies in your country, used to find their careers pages. e.g. ["de"] / ["ca"] / ["com.au"]
+website_domains = []
+
+[run]
+max_age_days = 30          # drop ads posted longer ago than this
+retention_days = 60        # forget seen jobs after this many days
+report_top = 15            # jobs listed in reports/latest.md
+max_linkedin_details = 40  # LinkedIn descriptions fetched per scan
+linkedin_delay = 8.0
+linkedin_backoff = 90.0
+
+[profile]
+# Your core stack. Jobs mentioning it score higher; a job whose title names another language
+# and never mentions your stack is filtered out.                 e.g. 'python|django'  /  'go\b|golang'
+core_stack = 'java\b(?!script)|spring|kotlin'
+# Languages that are NOT yours (a title naming one of these without your stack is filtered out).
+other_languages = 'python|golang|ruby|php|scala|rust|elixir|node\.?js|dotnet|c#'
+# Extra fit-score points (0–10 scale): pattern + weight.
+score = [
+    { pattern = '\b(llm|rag|genai|generative ai|ai agents?|mcp|openai)\b', weight = 2 },
+    { pattern = '\b(aws|azure|gcp)\b', weight = 1 },
+    { pattern = '\breact\b|angular|typescript', weight = 1 },
+    { pattern = 'postgres|sql', weight = 1 },
+]
+
+# Job-board searches (LinkedIn and Indeed through JobSpy). Add as many as you like.
+# location: empty = your whole country. For on-site/hybrid jobs, also add searches with your own city as location
+# (a country-wide search mostly returns jobs in other cities, which are then filtered as outside your commute area).
+# remote = true: remote jobs only. Search terms may be in your local language too.
+[[search]]
+site = "linkedin"
+term = "software engineer"
+location = ""
+hours_old = 48
+results = 25
+
+[[search]]
+site = "linkedin"
+term = "backend developer"
+location = ""
+hours_old = 48
+results = 25
+
+[[search]]
+site = "linkedin"
+term = "backend engineer"
+location = ""
+remote = true
+hours_old = 48
+results = 15
+
+[[search]]
+site = "indeed"
+term = "software developer"
+location = ""
+results = 50
+
+# Companies whose job feeds you want to follow from day one (optional). Companies seen on the job boards
+# in your country are added automatically. Format: platform = ["slug", ...], the slug from the company's job-board URL,
+# e.g. boards.greenhouse.io/<slug>, jobs.lever.co/<slug>, jobs.ashbyhq.com/<slug>, <slug>.teamtailor.com.
+# Add them with:  python discover.py --seed
+[ats]
+# greenhouse = ["examplecompany"]
+# lever = ["anothercompany"]
+
+# Title filters. A job is kept only if its title matches role_family, and dropped if it matches any of the others.
+# Add your local-language words (e.g. German "entwickler", French "developpeur").
+# title_non_target lists roles a backend/full-stack developer usually doesn't want: remove the ones you DO want
+# (e.g. "devops", "data engineer", "mobile", "qa").
+[filters]
+role_family = '(develop|engineer|architect|programmer|full.?stack|back.?end|software|tech(nical)? lead|development specialist|integra)'
+title_junior = '(junior|trainee|intern\b|internship|graduate|student|summer job|apprentice|early.career|entry.level)'
+title_generic = '^\s*(open|general|spontaneous) application|talent (pool|community)'
+title_non_target = '(process (design |integration )?engineer|civil|structural|hvac|mechanics|service engineer|manufacturing engineer|electrical|mechanical|hardware|firmware|embedded|fpga|electronics|manager|head of|director|\bvp\b|vice president|sales|account|recruit|designer|artist|support engineer|customer success|\bqa\b|quality assurance|test(ing)? (automation|engineer)|tester|devops|\bsre\b|site reliability|data engineer|data scientist|data analyst|analytics engineer|machine learning engineer|\bml engineer|mlops|network engineer|security engineer|penetration|mobile|\bios\b|android|react native|flutter|game (developer|programmer)|gameplay|unreal|power bi|salesforce|\bsap\b|abap|servicenow)'

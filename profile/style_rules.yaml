@@ -1,0 +1,174 @@
+# Plain-writing rules for tailored CVs and cover letters.
+# Enforced by scripts/style_lint.py, used by check_claims.py (CVs) and build_letter.py (letters).
+# Matching is case-insensitive. Entries in `words` match at the start of a word, so "leverag" catches leverage/leveraged/leveraging.
+# Technical terms that only look similar (end-to-end tests, orchestration, scalable) are not listed on purpose.
+
+words:
+  # AI buzzwords
+  - delve
+  - leverag
+  - utiliz
+  - utilis
+  - harness
+  - foster
+  - empower
+  - streamlin
+  - spearhead
+  - synerg
+  - holistic
+  - robust
+  - seamless
+  - cutting-edge
+  - cutting edge
+  - state-of-the-art
+  - innovative
+  - transformative
+  - game-changer
+  - game changer
+  - unlock
+  - elevat
+  - embark
+  - journey
+  - landscape
+  - realm
+  - tapestry
+  - testament
+  - pivotal
+  - paramount
+  - meticulous
+  - intricate
+  - nuanced
+  - bespoke
+  - multifaceted
+  - myriad
+  - plethora
+  - underscor
+  - showcas
+  - boasts
+  - navigat
+  - ever-evolving
+  - fast-paced
+  - dynamic
+  - vibrant
+  - passionate
+  - thrilled
+  - honed
+  - resonat
+  - align with
+  - aligns with
+  - aligned with
+  - commitment to excellence
+  - world-class
+  - best-in-class
+  - value-add
+  - deep dive
+  - actionable
+  - impactful
+  - insightful
+  # CV cliches
+  - results-driven
+  - results-oriented
+  - detail-oriented
+  - self-starter
+  - go-getter
+  - team player
+  - hardworking
+  - hard-working
+  - highly motivated
+  - proven track record
+  - thought leader
+  - think outside the box
+  - hit the ground running
+  - wear many hats
+  - go above and beyond
+  - strong communication skills
+  - excellent communication skills
+  # old or stiff grammar words people don't use any more
+  - whilst
+  - amongst
+  - thereby
+  - therein
+  - wherein
+  - hereby
+  - henceforth
+  - albeit
+  - thus
+  - hence
+  - furthermore
+  - moreover
+  - additionally
+  - notably
+  - consequently
+  - nevertheless
+  - in conclusion
+  - in summary
+
+phrases:
+  # letter openings, closings and filler
+  - i am writing to
+  - i'm writing to
+  - i am excited
+  - i'm excited
+  - excited to
+  - eager to
+  - i would love to
+  - i'd love to
+  - i am confident that
+  - i'm confident that
+  - in today's
+  - in the world of
+  - at the intersection of
+  - make a meaningful impact
+  - drive impact
+  - a testament to
+  - look no further
+  - i believe i would be a great fit
+  - perfect fit
+  - ideal candidate
+  - unique blend
+  - unique combination
+  - plays a crucial role
+  - plays a key role
+  - it is worth noting
+  - it's worth noting
+  - needless to say
+
+patterns:
+  - regex: "\\bnot (just|only|merely) [^.]{1,60}?,? but( also)?\\b"
+    why: "'not just X, but Y' is a typical AI pattern; say what you did"
+  - regex: "\\bit'?s not (just )?(about )?[^.]{1,40}, it'?s\\b"
+    why: "'it's not X, it's Y' is a typical AI pattern"
+  - regex: "\\b(whether|from) [^.]{1,40} (to|or) [^.]{1,40}, (i|my)\\b"
+    why: "'from X to Y, I ...' sweeping openers read as AI"
+  - regex: "\\bnot only\\b"
+    why: "'not only ... but also' is stiff; use two short sentences"
+  - regex: "\\b\\d+(\\.\\d+)? s\\b"
+    why: "write seconds without a space: 1s, 20–40s, 2s"
+
+symbols:
+  - char: "—"
+    why: em dash; use a full stop or comma
+  - char: " – "
+    why: spaced en dash used as a dash; use a full stop or comma
+  - char: "--"
+    why: "double dash; for a number range use one en dash: 20–40s"
+  - char: ";"
+    why: semicolon; split into two sentences
+  - char: "→"
+    why: arrow; write 'from X to Y'
+  - char: "⇒"
+    why: arrow
+  - char: "…"
+    why: ellipsis
+  - char: "!"
+    why: exclamation mark
+  - char: "✓"
+    why: check mark
+  - char: "✔"
+    why: check mark
+  - char: "★"
+    why: star
+  - char: "•"
+    why: bullet symbol inside text
+  - char: "«"
+    why: guillemet

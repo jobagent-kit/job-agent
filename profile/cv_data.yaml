@@ -1,0 +1,93 @@
+# YOUR COMPLETE EXPERIENCE POOL (example data for a fictional person; replace all of it with your own).
+# This is not a CV. Put everything true about your work here: every role, every bullet you could ever use,
+# every skill. The pipeline picks from this file and never adds anything that isn't in it.
+# Write facts and numbers you can defend in an interview.
+
+name: Alex Example
+headline: Software Engineer | Java | TypeScript | AWS | APIs
+contact:
+  email: alex.example@example.com
+  phone: +1 555 0100
+  linkedin: https://www.linkedin.com/in/your-profile
+  github: https://github.com/your-username
+location: Springfield, USA
+authorization: Full work authorization, no sponsorship required
+summary: >-
+  Software engineer with 6 years building web platforms and APIs in Java, Spring Boot, TypeScript and React on AWS.
+  Recent work covers order processing at scale, query performance on large tables and a customer self-service portal.
+skills:
+  - category: Languages & Frameworks
+    items:
+      - Java, Spring Boot
+      - TypeScript, React
+      - Python
+  - category: Data
+    items:
+      - PostgreSQL, Redis
+      - REST APIs, OpenAPI
+  - category: Cloud & DevOps
+    items:
+      - AWS (Lambda, S3, RDS, SQS)
+      - Docker, GitHub Actions
+      - JUnit, Playwright
+# Which employer each skill was used at. Reviewer evidence only; never printed on the CV.
+skillCompanies:
+  - skill: Java, Spring Boot
+    companies: [Northwind Logistics, Brightpath Health]
+  - skill: TypeScript, React
+    companies: [Northwind Logistics]
+  - skill: Python
+    companies: []
+    note: Scripts and side projects only
+  - skill: PostgreSQL, Redis
+    companies: [Northwind Logistics, Brightpath Health]
+  - skill: REST APIs, OpenAPI
+    companies: [Northwind Logistics, Brightpath Health]
+  - skill: AWS (Lambda, S3, RDS, SQS)
+    companies: [Northwind Logistics]
+  - skill: Docker, GitHub Actions
+    companies: [Northwind Logistics]
+  - skill: JUnit, Playwright
+    companies: [Northwind Logistics, Brightpath Health]
+experience:
+  - title: Senior Software Engineer
+    dates: Mar 2022 - Present
+    company: Northwind Logistics
+    location: Springfield, USA (Hybrid)
+    companyDescription: Freight and delivery company serving retail customers across the country
+    bullets:
+      - "Rebuilt the order intake service in Java and Spring Boot with SQS queues, so peaks of 300 orders per second no longer drop orders."
+      - "Cut the delivery report query from 40s to under 2s by adding the right PostgreSQL indexes and splitting one large query into three small ones."
+      - "Built the customer self-service portal in React and TypeScript, so customers track and change deliveries without calling support. Support calls fell by about 25%."
+      - "Moved deployments from a manual script to GitHub Actions with Docker images, so releases take minutes and can be rolled back."
+      - "Added contract tests between the order service and the billing service, which stopped breaking changes from reaching production."
+  - title: Software Engineer
+    dates: Jun 2019 - Feb 2022
+    company: Brightpath Health
+    location: Springfield, USA
+    companyDescription: Software company building scheduling tools for clinics
+    bullets:
+      - "Built the appointment booking API in Spring Boot used by 120 clinics."
+      - "Added Redis caching to the availability search, cutting average response time from 900ms to 150ms."
+      - "Wrote JUnit and Playwright tests for the booking flow, which became the release gate for the team."
+education:
+  - degree: B.Sc. Computer Science
+    dates: Sep 2015 - May 2019
+    school: Springfield State University
+    location: USA
+projects:
+  - name: Route Planner
+    techStack: "**Python**, **PostgreSQL**"
+    link: https://github.com/your-username/route-planner
+    linkText: github.com/your-username/route-planner
+    bullets:
+      - Plans delivery routes from a list of addresses and shows them on a map
+languages:
+  - language: English
+    level: Native
+  - language: Spanish
+    level: Intermediate
+
+# Facts you have confirmed you can defend. The reviewer won't ask you to verify these again.
+verified_claims:
+  - "Northwind: the order intake service handles peaks of 300 orders per second"
