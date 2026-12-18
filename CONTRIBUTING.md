@@ -21,6 +21,10 @@ Thanks for helping. Bug reports, fixes, new job sources and country settings are
 - Tailoring never invents experience; `profile/cv_data.yaml` is the only source of facts.
 - Every CV must still build with `scripts/build_cv.py` and pass its checks.
 
+## Translations
+
+`README.fa.md` is a Persian translation of `README.md`. If you change the English guide, update the translation too, or say in your pull request that it needs updating. The English README is the reference when the two differ.
+
 ## Checking your change
 
 ```powershell

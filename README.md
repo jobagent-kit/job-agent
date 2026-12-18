@@ -1,5 +1,7 @@
 # Job Agent
 
+English · [فارسی](README.fa.md)
+
 A job-application helper that runs on [Claude Code](https://code.claude.com). It:
 
 1. **finds jobs** in the country, towns and remote regions you choose, with the openclaw job scanner (LinkedIn, Indeed and the job pages of companies hiring near you), a simpler search, or the links you give it;
@@ -33,7 +35,7 @@ It never invents experience. Everything it writes comes from one file you fill i
 
 هیچ‌وقت سابقه‌ی کاری جعلی نمی‌سازد. هر چیزی که می‌نویسد از یک فایل می‌آید که خودتان پر می‌کنید: `profile/cv_data.yaml`. اگر آگهی چیزی بخواهد که شما ندارید، به عنوان کمبود ثبت می‌شود و وارد رزومه نمی‌شود.
 
-راهنمای نصب و استفاده در ادامه به زبان انگلیسی است.
+راهنمای کامل نصب و استفاده به فارسی: [README.fa.md](README.fa.md)
 
 </div>
 </details>
