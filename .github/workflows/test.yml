@@ -42,14 +42,23 @@ jobs:
       - name: Install MiKTeX
         shell: pwsh
         run: |
-          choco install miktex --no-progress -y
+          function Retry([scriptblock]$Step, [string]$What) {
+            for ($i = 1; $i -le 3; $i++) {
+              & $Step
+              if ($LASTEXITCODE -eq 0) { return }
+              Write-Host "$What failed (exit $LASTEXITCODE), try $i of 3"
+              Start-Sleep -Seconds (20 * $i)
+            }
+            throw "$What failed 3 times"
+          }
+          Retry { choco install miktex --no-progress -y } "choco install miktex"
           $bin = "C:\Program Files\MiKTeX\miktex\bin\x64"
           if (-not (Test-Path "$bin\initexmf.exe")) { throw "MiKTeX not found in $bin" }
           Add-Content -Path $env:GITHUB_PATH -Value $bin
-          & "$bin\initexmf.exe" --admin --set-config-value=[MPM]AutoInstall=1
-          & "$bin\miktex.exe" --admin packages update-package-database
-          & "$bin\miktex.exe" --admin packages install latexmk
-          & "$bin\initexmf.exe" --admin --update-fndb
+          Retry { & "$bin\initexmf.exe" --admin --set-config-value=[MPM]AutoInstall=1 } "MiKTeX auto-install setting"
+          Retry { & "$bin\miktex.exe" --admin packages update-package-database } "MiKTeX package database update"
+          Retry { & "$bin\miktex.exe" --admin packages install latexmk } "latexmk install"
+          Retry { & "$bin\initexmf.exe" --admin --update-fndb } "MiKTeX file name database update"
       - name: Build the master CV
         run: python scripts/build_cv.py --data profile/master_cv.yaml --out-dir build/ci --name master_cv
       - name: Check CV claims against cv_data.yaml
