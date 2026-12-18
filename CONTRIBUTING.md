@@ -28,8 +28,11 @@ Thanks for helping. Bug reports, fixes, new job sources and country settings are
 ## Checking your change
 
 ```powershell
+python -m unittest discover -s tests -t .
 python scripts\check_setup.py
 python scripts\build_cv.py --data profile\master_cv.yaml --out-dir build\test --name test
 ```
+
+Every pull request runs the same checks on GitHub (`.github/workflows/test.yml`): the unit tests on Windows and Linux, and a full build of the example CV with MiKTeX. The tests also check that the example profile is still the fictional Alex Example and that no real email addresses or API keys were added. Add a test in `tests/` when you change a rule (location, gate, CV checks).
 
 By contributing you agree your work is released under the MIT License in `LICENSE`.

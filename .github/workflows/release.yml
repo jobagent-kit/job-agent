@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: |
+          python -m pip install -r requirements.txt -r requirements-search.txt
+          python -m unittest discover -s tests -t .
+      - name: Build the zip from the tagged source
+        run: |
+          git archive --format=zip --prefix=JobAgent-kit/ -o JobAgent-kit.zip "$GITHUB_REF_NAME"
+          sha256sum JobAgent-kit.zip > JobAgent-kit.zip.sha256
+          cat JobAgent-kit.zip.sha256
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" JobAgent-kit.zip JobAgent-kit.zip.sha256 \
+            --title "Job Agent $GITHUB_REF_NAME" --generate-notes \
+            --notes "The zip was built by GitHub Actions from the source at tag $GITHUB_REF_NAME (see the Release workflow run). Unzip it, then follow README.md (English) or README.fa.md (Persian). JobAgent-kit.zip.sha256 holds its SHA-256 checksum."

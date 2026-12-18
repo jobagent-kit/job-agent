@@ -1,0 +1,62 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install packages
+        run: python -m pip install -r requirements.txt -r requirements-search.txt
+      - name: Run tests
+        run: python -m unittest discover -s tests -t . -v
+
+  cv-build:
+    name: Build the example CV (MiKTeX)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
+      - name: Install MiKTeX
+        shell: pwsh
+        run: |
+          choco install miktex --no-progress -y
+          $bin = "C:\Program Files\MiKTeX\miktex\bin\x64"
+          if (-not (Test-Path "$bin\initexmf.exe")) { throw "MiKTeX not found in $bin" }
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+          & "$bin\initexmf.exe" --admin --set-config-value=[MPM]AutoInstall=1
+          & "$bin\miktex.exe" --admin packages update-package-database
+          & "$bin\miktex.exe" --admin packages install latexmk
+          & "$bin\initexmf.exe" --admin --update-fndb
+      - name: Build the master CV
+        run: python scripts/build_cv.py --data profile/master_cv.yaml --out-dir build/ci --name master_cv
+      - name: Check CV claims against cv_data.yaml
+        run: python scripts/check_claims.py profile/master_cv.yaml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: example-cv
+          path: build/ci/
+          if-no-files-found: ignore

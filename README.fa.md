@@ -531,6 +531,8 @@ scripts/                  Python helpers (all print JSON)
 .claude/skills/           cv-review, cv-tailor (the reviewing and writing playbooks)
 Open jobs page.cmd        opens the jobs page with working buttons
 openclaw/                 the job scanner (openclaw skill) + install_skill.ps1
+tests/                    unit tests (python -m unittest discover -s tests -t .)
+.github/workflows/        tests on every pull request; release zip built from each version tag
 ```
 
 skill مربوط به openclaw بر پایه‌ی skill به نام "eu-job-search" است که اولین بار amoghpurohit در ClawHub منتشر کرد؛ اسکنر از نو نوشته شده است.
